@@ -1,0 +1,13 @@
+Classic Sound - Build 114
+
+What is new:
+
+1. The Sukoon theme is here. Forty sounds, and it appears in the theme list under the name Sukoon. All forty of them are used. Seventeen events have no Sukoon sound of their own, so those are filled from the Windows 7 set, and the app says so in one line when the theme is applied.
+
+2. The settings folder is renamed from Windows7Sounds to ClassicSound. Nothing else on the computer changes. The app asks once before it renames anything, and any answer other than yes leaves everything exactly as it was. A shortcut stays at the old name so the sign-in chime keeps working.
+
+3. Your own sounds can now be MP3, M4A, WMA, FLAC, OGG, OPUS, AIFF or MP2, not only WAV. Each one is converted once to WAV when you add it. If this computer has no decoder for a kind of file, the app says so plainly instead of staying silent.
+
+4. English is the default language. Hindi is available from the same menu as before.
+
+5. Everything that was in build 113 is still here.
