@@ -1,4 +1,4 @@
-name: Join build-114 parts into one carry asset
+name: Join build-116 parts into one carry asset
 
 on:
   workflow_dispatch:
@@ -11,25 +11,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Download the 21 parts and join them
+      - name: Download the 23 parts and join them
         run: |
           set -euo pipefail
           mkdir -p parts
-          for i in $(seq -w 0 20); do
-            curl -sSL -o "parts/F114.part$i" "https://github.com/azmansuri93/sound-scheme-archive/releases/download/build-114/F114.part$i"
+          for i in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22; do
+            curl -sSL -o "parts/G116.part$i" "https://github.com/azmansuri93/sound-scheme-archive/releases/download/build-116/G116.part$i"
           done
-          cat parts/F114.part00 parts/F114.part01 parts/F114.part02 parts/F114.part03 parts/F114.part04 parts/F114.part05 parts/F114.part06 parts/F114.part07 parts/F114.part08 parts/F114.part09 parts/F114.part10 parts/F114.part11 parts/F114.part12 parts/F114.part13 parts/F114.part14 parts/F114.part15 parts/F114.part16 parts/F114.part17 parts/F114.part18 parts/F114.part19 parts/F114.part20 > carry114.bin
-          s=$(stat -c '%s' carry114.bin)
-          h=$(sha256sum carry114.bin | cut -d' ' -f1)
+          cat parts/G116.part00 parts/G116.part01 parts/G116.part02 parts/G116.part03 parts/G116.part04 parts/G116.part05 parts/G116.part06 parts/G116.part07 parts/G116.part08 parts/G116.part09 parts/G116.part10 parts/G116.part11 parts/G116.part12 parts/G116.part13 parts/G116.part14 parts/G116.part15 parts/G116.part16 parts/G116.part17 parts/G116.part18 parts/G116.part19 parts/G116.part20 parts/G116.part21 parts/G116.part22 > carry116.cmd
+          s=$(stat -c '%s' carry116.cmd)
+          h=$(sha256sum carry116.cmd | cut -d' ' -f1)
           echo "joined: $s bytes sha256 $h"
           echo "::warning title=JOINED::$s $h"
-          test "$s" = "291891585"
-          test "$h" = "a428a5b46b341d93a3f93a31a6b35828610bfd24daee18405ac1230109777b96"
+          test "$s" = "318246443"
+          test "$h" = "2ca7d82ed303bfd33b9ab6de13f108853510e84fb37376f66a09e833ed74d499"
 
       - name: Upload it as one release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release upload build-114 carry114.bin --clobber --repo azmansuri93/sound-scheme-archive
-          gh release view build-114 --repo azmansuri93/sound-scheme-archive --json assets --jq '.assets[] | "\(.name) \(.size) \(.digest // "")"'
+          gh release upload build-116 carry116.cmd --clobber --repo azmansuri93/sound-scheme-archive
+          gh release view build-116 --repo azmansuri93/sound-scheme-archive --json assets --jq '.assets[] | "\(.name) \(.size)"'
