@@ -2,6 +2,6 @@ NOTICE
 
 This repository holds a personal collection of Windows sound schemes, packaged as update files for an accessibility tool. The tool lets a blind user choose the sounds Windows makes - from Windows 3.0 through Windows 11, and the theme sets that shipped with them - and hear them again.
 
-The sound recordings themselves are Microsoft's. They are kept here so that one blind user's accessibility tool can fetch its own updates. Nothing here is sold, and nothing here is offered as a substitute for any Microsoft product.
+The sound recordings themselves are Microsoft's. They are kept here so that one blind user's accessibility tool can fetch its own updates, and for no other purpose. Nothing here is sold, and nothing here is offered as a substitute for any Microsoft product.
 
 If you hold rights to any of this material and want it removed, open an issue on this repository or contact the owner, and it will be removed.
