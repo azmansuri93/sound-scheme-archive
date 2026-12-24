@@ -1,0 +1,2 @@
+en=This build announces download progress every ten percent with a short beep, and reads out what is new in an update before you install it.
+hi=इस बिल्ड में डाउनलोड की प्रगति हर दस प्रतिशत पर छोटी सी बीप के साथ बोली जाती है, और अपडेट में नया क्या है, वो लगाने से पहले पढ़ कर सुनाया जाता है।
