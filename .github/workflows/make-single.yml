@@ -1,4 +1,4 @@
-name: Join build-117 parts into one carry asset
+name: Join build-118 parts into one carry asset
 
 on:
   workflow_dispatch:
@@ -16,20 +16,20 @@ jobs:
           set -euo pipefail
           mkdir -p parts
           for i in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22; do
-            curl -sSL -o "parts/G117.part$i" "https://github.com/azmansuri93/sound-scheme-archive/releases/download/build-117/G117.part$i"
+            curl -sSL -o "parts/G118.part$i" "https://github.com/azmansuri93/sound-scheme-archive/releases/download/build-118/G118.part$i"
           done
-          cat parts/G117.part00 parts/G117.part01 parts/G117.part02 parts/G117.part03 parts/G117.part04 parts/G117.part05 parts/G117.part06 parts/G117.part07 parts/G117.part08 parts/G117.part09 parts/G117.part10 parts/G117.part11 parts/G117.part12 parts/G117.part13 parts/G117.part14 parts/G117.part15 parts/G117.part16 parts/G117.part17 parts/G117.part18 parts/G117.part19 parts/G117.part20 parts/G117.part21 parts/G117.part22 > carry117.cmd
-          s=$(stat -c '%s' carry117.cmd)
-          h=$(sha256sum carry117.cmd | cut -d' ' -f1)
+          cat parts/G118.part00 parts/G118.part01 parts/G118.part02 parts/G118.part03 parts/G118.part04 parts/G118.part05 parts/G118.part06 parts/G118.part07 parts/G118.part08 parts/G118.part09 parts/G118.part10 parts/G118.part11 parts/G118.part12 parts/G118.part13 parts/G118.part14 parts/G118.part15 parts/G118.part16 parts/G118.part17 parts/G118.part18 parts/G118.part19 parts/G118.part20 parts/G118.part21 parts/G118.part22 > carry118.cmd
+          s=$(stat -c '%s' carry118.cmd)
+          h=$(sha256sum carry118.cmd | cut -d' ' -f1)
           echo "joined: $s bytes sha256 $h"
           echo "::warning title=JOINED::$s $h"
-          test "$s" = "318247544"
-          test "$h" = "0dfc39b27090f77059387c6b83648034d310a3fb6a3708a1e7ae2c652bbae358"
+          test "$s" = "318258351"
+          test "$h" = "85d757430f7230518c1680c737fac3b4109b5c5da3345a9f087972b505837e64"
 
       - name: Upload it as one release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release upload build-117 carry117.cmd --clobber --repo azmansuri93/sound-scheme-archive
-          gh release view build-117 --repo azmansuri93/sound-scheme-archive --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload build-118 carry118.cmd --clobber --repo azmansuri93/sound-scheme-archive
+          gh release view build-118 --repo azmansuri93/sound-scheme-archive --json assets --jq '.assets[] | "\(.name) \(.size)"'
