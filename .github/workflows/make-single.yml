@@ -1,4 +1,4 @@
-name: Join build-122 parts into one carry asset
+name: Join build-124 parts into one carry asset
 
 on:
   workflow_dispatch:
@@ -11,25 +11,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Download the 23 parts and join them
+      - name: Download the 24 parts and join them
         run: |
           set -euo pipefail
           mkdir -p parts
-          for i in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22; do
-            curl -sSL -o "parts/L122.part$i" "https://github.com/azmansuri93/sound-scheme-archive/releases/download/build-122/L122.part$i"
+          for i in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23; do
+            curl -sSL -o "parts/N124.part$i" "https://github.com/azmansuri93/sound-scheme-archive/releases/download/build-124/N124.part$i"
           done
-          cat parts/L122.part00 parts/L122.part01 parts/L122.part02 parts/L122.part03 parts/L122.part04 parts/L122.part05 parts/L122.part06 parts/L122.part07 parts/L122.part08 parts/L122.part09 parts/L122.part10 parts/L122.part11 parts/L122.part12 parts/L122.part13 parts/L122.part14 parts/L122.part15 parts/L122.part16 parts/L122.part17 parts/L122.part18 parts/L122.part19 parts/L122.part20 parts/L122.part21 parts/L122.part22 > carry122.cmd
-          s=$(stat -c '%s' carry122.cmd)
-          h=$(sha256sum carry122.cmd | cut -d' ' -f1)
+          cat parts/N124.part00 parts/N124.part01 parts/N124.part02 parts/N124.part03 parts/N124.part04 parts/N124.part05 parts/N124.part06 parts/N124.part07 parts/N124.part08 parts/N124.part09 parts/N124.part10 parts/N124.part11 parts/N124.part12 parts/N124.part13 parts/N124.part14 parts/N124.part15 parts/N124.part16 parts/N124.part17 parts/N124.part18 parts/N124.part19 parts/N124.part20 parts/N124.part21 parts/N124.part22 parts/N124.part23 > carry124.cmd
+          s=$(stat -c '%s' carry124.cmd)
+          h=$(sha256sum carry124.cmd | cut -d' ' -f1)
           echo "joined: $s bytes sha256 $h"
           echo "::warning title=JOINED::$s $h"
-          test "$s" = "318278897"
-          test "$h" = "61d19cc46385cc19320fdf6e47990b0a62c96bc115bbab971337ebf6d35b7562"
+          test "$s" = "328497170"
+          test "$h" = "3d6ab73b3978dbc88d3700c6c9a3298274489156fd5fc46bf06cae03a05fce74"
 
       - name: Upload it as one release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release upload build-122 carry122.cmd --clobber --repo azmansuri93/sound-scheme-archive
-          gh release view build-122 --repo azmansuri93/sound-scheme-archive --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload build-124 carry124.cmd --clobber --repo azmansuri93/sound-scheme-archive
+          gh release view build-124 --repo azmansuri93/sound-scheme-archive --json assets --jq '.assets[] | "\(.name) \(.size)"'
