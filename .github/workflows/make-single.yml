@@ -1,0 +1,35 @@
+name: Join build-114 parts into one carry asset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Download the 21 parts and join them
+        run: |
+          set -euo pipefail
+          mkdir -p parts
+          for i in $(seq -w 0 20); do
+            curl -sSL -o "parts/F114.part$i" "https://github.com/azmansuri93/sound-scheme-archive/releases/download/build-114/F114.part$i"
+          done
+          cat parts/F114.part00 parts/F114.part01 parts/F114.part02 parts/F114.part03 parts/F114.part04 parts/F114.part05 parts/F114.part06 parts/F114.part07 parts/F114.part08 parts/F114.part09 parts/F114.part10 parts/F114.part11 parts/F114.part12 parts/F114.part13 parts/F114.part14 parts/F114.part15 parts/F114.part16 parts/F114.part17 parts/F114.part18 parts/F114.part19 parts/F114.part20 > carry114.bin
+          s=$(stat -c '%s' carry114.bin)
+          h=$(sha256sum carry114.bin | cut -d' ' -f1)
+          echo "joined: $s bytes sha256 $h"
+          echo "::warning title=JOINED::$s $h"
+          test "$s" = "291891585"
+          test "$h" = "a428a5b46b341d93a3f93a31a6b35828610bfd24daee18405ac1230109777b96"
+
+      - name: Upload it as one release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload build-114 carry114.bin --clobber --repo azmansuri93/sound-scheme-archive
+          gh release view build-114 --repo azmansuri93/sound-scheme-archive --json assets --jq '.assets[] | "\(.name) \(.size) \(.digest // "")"'
